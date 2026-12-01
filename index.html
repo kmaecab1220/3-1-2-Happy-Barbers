@@ -62,8 +62,14 @@
 
   /* About */
   .about{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
-  .about img{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
   .about p{margin-top:12px}
+  .photo-placeholder{aspect-ratio:4/5;border-radius:12px;background:var(--blue);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.15);
+    border:4px dashed rgba(255,255,255,.35)}
+  .photo-placeholder .icon{font-size:4rem;margin-bottom:8px}
+  .photo-placeholder .big{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:1px}
+  .photo-placeholder .small{opacity:.8}
 
   /* Services */
   .services{background:#fff}
@@ -140,12 +146,16 @@
 <!-- ABOUT -->
 <section id="about" class="section">
   <div class="container about">
-    <img src="images/barber.jpg" alt="Ease The Barber cutting a client's hair">
+    <!-- PLACEHOLDER: replace with <img src="images/barber.jpg" alt="Ease The Barber"> later -->
+    <div class="photo-placeholder">
+      <div class="icon">💈</div>
+      <div class="big">Photo Coming Soon</div>
+      <div class="small">Ease The Barber</div>
+    </div>
     <div>
       <h2>Meet Ease</h2>
       <p>Ease The Barber cuts inside 3½ Happy Barbers, a neighborhood barbershop in Green Valley, Arizona.</p>
       <p>Walk in Monday through Saturday, or book online to lock in a time.</p>
-      <!-- EDIT: add your dad's story here (years cutting, specialties, what he loves about the craft) -->
     </div>
   </div>
 </section>
@@ -194,11 +204,10 @@
   <div class="container">
     <h2>Fresh Cuts</h2>
     <div class="gallery">
-      <img src="images/cut-1.jpg" alt="Classic gray pompadour, front view">
-      <img src="images/cut-2.jpg" alt="Classic gray pompadour, side view">
-      <img src="images/cut-3.jpg" alt="Boy's side-part taper, side view">
-      <img src="images/cut-4.jpg" alt="Boy's taper, back view">
-      <img src="images/barber.jpg" alt="Barber at work in the shop">
+      <img src="images/cut-1.jpg" alt="Classic flat top, front view">
+      <img src="images/cut-2.jpg" alt="Classic flat top, side view">
+      <img src="images/cut-3.jpg" alt="Boy's taper, side view">
+      <img src="images/cut-4.jpg" alt="Boy's taper with the barber at work">
     </div>
   </div>
 </section>
@@ -223,15 +232,6 @@
     </div>
   </div>
 </section>
-
-<!-- REVIEWS (hidden until you add real Google reviews)
-<section class="section">
-  <div class="container">
-    <h2>What Clients Say</h2>
-    <p>"[Paste a real Google review]" — [First name]</p>
-  </div>
-</section>
--->
 
 <!-- VISIT -->
 <section id="visit" class="section">
@@ -264,17 +264,14 @@
 </footer>
 
 <script>
-  // Use Arizona time so the status is right for local customers
   const az = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Phoenix' }));
   const day = az.getDay();
   const mins = az.getHours() * 60 + az.getMinutes();
   const names = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-  // Highlight today's row
   const row = document.querySelector('.hours li[data-day="' + day + '"]');
   if (row) row.classList.add('today');
 
-  // Walk-in hours in minutes after midnight: [open, close]. No Sunday (day 0).
   const walk = {1:[480,960], 2:[480,960], 3:[480,960], 4:[480,960], 5:[480,960], 6:[480,840]};
 
   function fmt(m) {
@@ -291,14 +288,12 @@
   } else if (w && mins < w[0]) {
     msg = '⏰ Opens today at ' + fmt(w[0]);
   } else {
-    // Find the next open day
     let n = (day + 1) % 7;
     while (!walk[n]) n = (n + 1) % 7;
     const when = n === (day + 1) % 7 ? 'tomorrow' : names[n];
     msg = '🌙 Closed now. Opens ' + when + ' at ' + fmt(walk[n][0]);
   }
   document.getElementById('status').textContent = msg;
-
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
